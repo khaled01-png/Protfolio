@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-ink-muted);
+  --color-ink-subtle: var(--text-ink-subtle);
+  --color-hairline: var(--border-hairline);
+  --color-accent: var(--accent-primary);
+  --color-accent-ink: var(--accent-ink);
+}
+
+:root {
+  --bg-canvas: #f8f9fb;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f1f3f6;
+  --text-ink: #0c0e12;
+  --text-ink-muted: #4b5262;
+  --text-ink-subtle: #646c7d;
+  --border-hairline: rgba(12, 14, 18, 0.09);
+  --accent-primary: #2563eb;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #060709;
+  --bg-surface: #0d0f13;
+  --bg-surface-elevated: #14171f;
+  --text-ink: #f5f6f8;
+  --text-ink-muted: #9ca3af;
+  --text-ink-subtle: #7d8594;
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --accent-primary: #60a5fa;
+  --accent-ink: #060709;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode optical legibility compensation */
+.dark body {
+  letter-spacing: 0.01em;
+}
+
+/* Precision architectural dot matrix for Hero ambient field */
+.bg-dot-matrix {
+  background-image: radial-gradient(var(--border-hairline) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Editorial architectural micro-grid */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Smooth GPU-composited marquee ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
