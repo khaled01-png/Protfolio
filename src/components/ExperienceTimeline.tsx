@@ -75,7 +75,7 @@ export function ExperienceTimeline() {
           {item.focus.length > 0 && (
             <div className="mt-5 border-t border-hairline pt-4">
               <p className="text-xs font-medium text-ink-subtle">Core Focus Areas</p>
-              <p className="mt-2 font-mono text-xs leading-relaxed text-ink-muted">
+              <p className="mt-2 font-sans text-xs sm:text-[13px] font-medium leading-relaxed text-ink-muted">
                 {item.focus.map((area, i) => (
                   <span key={area}>
                     <span>{area}</span>

@@ -43,21 +43,21 @@ export function AboutIntro() {
 
   return (
     <section className="space-y-10">
-      <div className="max-w-4xl">
+      <div className="max-w-4xl min-w-0">
         <p className="font-mono text-xs tracking-wide text-accent">Identity &amp; Background</p>
-        <h1 className="mt-3 font-display text-[clamp(2.15rem,4.5vw,3.85rem)] font-bold leading-[1.05] tracking-[-0.02em] text-ink text-balance">
+        <h1 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.85rem)] font-bold leading-[1.06] tracking-[-0.02em] text-ink text-balance break-words">
           {about.fullName}
         </h1>
         <p className="mt-3 text-base sm:text-lg font-medium text-ink-muted">
           {about.headlineRole}
         </p>
-        <p className="mt-6 text-base sm:text-lg leading-relaxed text-ink">
+        <p className="mt-5 sm:mt-6 text-sm sm:text-lg leading-relaxed text-ink">
           {about.supportingLine} {about.intro}
         </p>
       </div>
 
       {about.journey.length > 0 && (
-        <div className="grid grid-cols-1 gap-8 border-t border-hairline pt-8 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 border-t border-hairline pt-8 md:grid-cols-3">
           {about.journey.map((entry) => (
             <div key={entry.heading} className="space-y-2">
               <h2 className="font-display text-base font-semibold text-ink">

@@ -26,7 +26,7 @@ export function SectionHeading({index, title, subtitle, action}: SectionHeadingP
               {index}.
             </span>
           )}
-          <h2 className="font-display text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-ink text-balance">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-ink text-balance">
             {title}
           </h2>
         </div>

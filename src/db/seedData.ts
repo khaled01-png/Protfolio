@@ -42,10 +42,10 @@ export interface SeedSkillGroup {
 }
 
 export const SEED_PROFILE = {
-  brand: 'KHALED MD RABBI',
+  brand: 'Khaled Md Rabbi',
   shortBrand: 'Khaled Md Rabbi',
   fullName: 'Khaled Md Rabbi',
-  role: 'Software Engineer · Full-Stack Developer · AI Automation Engineer',
+  role: 'Software Engineer · Full-Stack Developer',
   supportingLine: 'Building software, automation & AI-powered systems.',
   photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_10.55.18_AM_946f5166.jpeg' as string | null,
   email: 'khmd12001@gmail.com',
@@ -64,7 +64,7 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
     description:
       'Hospital-grade healthcare coordination platform with multi-role RBAC, 10-minute slot locking, QR check-in, and a deterministic queue state machine backed by 195 automated tests.',
     longDescription:
-      'Built in Python 3.12 and SQLite behind Gunicorn, Healix coordinates patient intake, appointment slot reservations, QR receipt check-in, and live queue progression across patient, doctor, assistant, and admin portals. Includes rule-based triage (labeled AI-SUGGESTED without an external LLM), TEST MODE payment abstraction, CSRF protection, login lockout controls, audit logging, and 79 unit/service tests paired with 116 Playwright end-to-end checks.',
+      'Built in Python 3.12 and SQLite behind Gunicorn, Healix coordinates patient intake, appointment slot reservations, QR receipt check-in, and live queue progression across patient, doctor, assistant, and admin portals. Includes rule-based triage (labeled AI-SUGGESTED without an external LLM), TEST MODE payment abstraction, CSRF protection, login lockout controls, audit logging, and 79 unit/service tests paired with 116 Playwright end-to-end checks. Note: The hosted live demo is a frontend UI showcase previewing the patient and doctor experience alongside the full backend codebase in the repository—built as a showcase demonstration rather than a live clinical deployment.',
     technologies: [
       'Python 3.12',
       'Gunicorn',
@@ -81,9 +81,10 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
     status: 'completed',
     featured: true,
     githubUrl: 'https://github.com/khaled01-png/Medica-project',
-    liveUrl: null,
-    image: '/src/assets/images/healix_clinic_reception_1796463826934.jpg',
-    imageAlt: 'Modern hospital outpatient reception counter and sunlit clinic corridor',
+    liveUrl: 'https://v0-doctorandpatient.vercel.app/',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_3.35.08_PM_4b115e2a.jpeg',
+    imageAlt:
+      'Healix healthcare coordination patient dashboard showing appointments, doctor search, health records, and follow-up reminders',
     architectureLayers: [
       {
         label: 'Portal & Role Interface',
@@ -102,6 +103,7 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
       },
     ],
     scopeNotes: [
+      'Showcase demonstration build: live link previews the frontend patient & doctor UI alongside the full backend codebase in the repository',
       'Multi-role RBAC across patient, doctor, assistant, and admin workflows',
       '10-minute booking slot hold with database-level double-booking prevention',
       'QR receipt verification, deterministic queue state machine, and audit logging',
@@ -187,8 +189,9 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
     featured: true,
     githubUrl: 'https://github.com/khaled01-png/industry-Mangment',
     liveUrl: 'https://nasirul-islam-chowdhury.github.io/safeflow-aethermind/',
-    image: '/src/assets/images/safeflow_facility_gate_1796463828416.jpg',
-    imageAlt: 'Industrial logistics facility entrance checkpoint, security gatehouse, and freight truck',
+    image: '/assets/aistudio/Screenshot_2026-12-05_213010_42554122.png',
+    imageAlt:
+      'SafeFlow Factory A Command Centre showing live factory site map, vehicle ingress/egress KPIs, and incident triage cards',
     architectureLayers: [
       {
         label: 'Command Centre Mockup',
@@ -233,10 +236,10 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
     status: 'completed',
     featured: true,
     githubUrl: 'https://github.com/khaled01-png/Python-backend-traffic-mangment-',
-    liveUrl: null,
-    image: '/src/assets/images/project_factory_junction_1796403761437.jpg',
+    liveUrl: 'https://v0-factoryjunctionmngment.vercel.app/',
+    image: '/assets/aistudio/Screenshot_2026-12-05_224132_298252f0.png',
     imageAlt:
-      'Minimalist modern manufacturing corridor and centralized traffic operations control room',
+      'Factory Traffic Control dashboard showing live junction signal phases, vehicle queue counts, plant junction network status, and throughput KPIs',
     architectureLayers: [
       {
         label: 'Priority Signal State Machine',
@@ -287,10 +290,10 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
     status: 'completed',
     featured: false,
     githubUrl: 'https://github.com/khaled01-png/Iut-hackathon1',
-    liveUrl: null,
-    image: '/src/assets/images/project_voltmind_iot_1796403760279.jpg',
+    liveUrl: 'https://voltmindpr.netlify.app/',
+    image: '/assets/aistudio/Screenshot_2026-12-05_214247_1bab00b2.png',
     imageAlt:
-      'Matte black smart office IoT controller hardware module next to a dark telemetry monitor',
+      'VoltMind smart office IoT energy dashboard showing live power KPIs, interactive room floor plan, and real-time device alerts',
     architectureLayers: [
       {
         label: 'Live SSE Telemetry UI',
@@ -315,53 +318,8 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
     ],
   },
   {
-    id: 'healthhub-patient-portal',
-    number: '06',
-    title: 'HealthHub — Patient Care & Health Records Dashboard',
-    shortTitle: 'HealthHub',
-    subtitle: 'Unified Patient Portal for Appointments, Records & Care Reminders',
-    category: 'Full-Stack Systems',
-    description:
-      'Patient-centered healthcare portal uniting doctor search, appointment booking, downloadable test records, health snapshot indicators, and follow-up care reminders.',
-    longDescription:
-      'HealthHub provides patients with a unified workspace spanning Home, Appointments, Doctors, Reports, Notifications, Messages, Community, and Settings. Key views shown include specialist search, quick booking and consultation shortcuts, upcoming visit tracking, downloadable blood test and X-ray records, a health snapshot overview, and automated follow-up reminders.',
-    technologies: [
-      'Web Dashboard',
-      'Appointment Scheduling',
-      'Health Records UI',
-      'Patient Notifications',
-    ],
-    role: 'Product & UI Engineer',
-    year: '2026',
-    clientCompany: 'HealthHub',
-    status: 'completed',
-    featured: false,
-    githubUrl: null,
-    liveUrl: null,
-    image: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_3.35.08_PM_4b115e2a.jpeg',
-    imageAlt:
-      'HealthHub patient care dashboard showing appointments, doctor search, health records, and follow-up reminders',
-    architectureLayers: [
-      {
-        label: 'Patient Navigation Workspace',
-        detail:
-          'Sidebar portal organizing Home, Appointments, Doctors, Reports, Notifications, Messages, Community, and Settings.',
-      },
-      {
-        label: 'Care & Records Modules',
-        detail:
-          'Upcoming visit cards, downloadable blood test and X-ray reports, health snapshot summary, and follow-up checkup reminders.',
-      },
-    ],
-    scopeNotes: [
-      'Doctor discovery, appointment scheduling, and confirmed visit status cards',
-      'Downloadable medical report list for blood tests and X-ray records',
-      'Integrated notification badges, health snapshot overview, and reminder panel',
-    ],
-  },
-  {
     id: 'hikro-ecommerce',
-    number: '07',
+    number: '06',
     title: 'HIKRO — Responsive Fashion E-Commerce Storefront',
     shortTitle: 'HIKRO',
     subtitle: 'Multi-Device Fashion Storefront & Product Showcase',
@@ -406,7 +364,7 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
   },
   {
     id: 'telegram-gemini-n8n-agent',
-    number: '08',
+    number: '07',
     title: 'Telegram AI Agent — n8n, Gemini & Sheets Workflow',
     shortTitle: 'Telegram AI Agent',
     subtitle: 'Automated Messaging Assistant with Conversation Memory & Sheet Sync',
@@ -457,7 +415,7 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
   },
   {
     id: 'fuel-route-api',
-    number: '09',
+    number: '08',
     title: 'Fuel Route API — USA Cost-Optimal Routing',
     shortTitle: 'Fuel Route API',
     subtitle: 'OSRM GeoJSON Routing & Dynamic Programming Fuel Optimization',
@@ -482,9 +440,10 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
     status: 'completed',
     featured: false,
     githubUrl: 'https://github.com/khaled01-png/fuel-web-USA',
-    liveUrl: null,
-    image: '/src/assets/images/fuel_highway_corridor_1796463828366.jpg',
-    imageAlt: 'American interstate highway corridor with freight trucks and roadside diesel fueling plaza',
+    liveUrl: 'https://usafuelmngment.vercel.app/',
+    image: '/assets/aistudio/Screenshot_2026-12-05_214818_4de53151.png',
+    imageAlt:
+      'FuelRoute USA fuel planning dashboard showing route overview, trip distance and budget KPIs, and optimized fuel stop workflow',
     architectureLayers: [
       {
         label: 'Geocoding & OSRM Cache',
@@ -505,7 +464,7 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
   },
   {
     id: 'iman-booking-reminders',
-    number: '10',
+    number: '09',
     title: 'Iman Cleaning — Booking Reminder Automation',
     shortTitle: 'Iman Reminders',
     subtitle: 'Scoped Scheduled Reminder Pipeline on Client Production Stack',
@@ -530,8 +489,9 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
     featured: false,
     githubUrl: 'https://github.com/khaled01-png/newyork-client',
     liveUrl: 'https://www.imancleaningservice.com',
-    image: '/src/assets/images/iman_clean_interior_1796463828279.jpg',
-    imageAlt: 'Sunlit modern apartment living room with clean oak hardwood floor and smartphone on wooden table',
+    image: '/assets/aistudio/Screenshot_2026-12-05_220452_2166a1b2.png',
+    imageAlt:
+      'Iman Cleaning Service LLC web application showing NYC residential and commercial cleaning services and instant price check CTA',
     architectureLayers: [
       {
         label: 'Scheduled Triggers',
@@ -551,7 +511,7 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
   },
   {
     id: 'crm-realm-assessment',
-    number: '11',
+    number: '10',
     title: 'CRM Realm — Multi-Language Technical Assessment',
     shortTitle: 'CRM Realm',
     subtitle: 'Java 17, Node.js & SQL Data Processing Assessment',

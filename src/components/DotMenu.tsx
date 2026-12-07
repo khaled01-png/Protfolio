@@ -106,7 +106,7 @@ export function DotMenu({onOpenResume}: DotMenuProps) {
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Back</span>
               </button>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle pr-1">
+              <span className="text-xs font-medium text-ink-subtle pr-1">
                 Menu
               </span>
             </div>

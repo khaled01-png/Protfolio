@@ -43,7 +43,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
             exit={{opacity: 0, y: 10, scale: 0.98}}
             transition={{duration: 0.22, ease: [0.16, 1, 0.3, 1]}}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-hairline bg-surface p-5 sm:p-8 shadow-2xl"
+            className="relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-hairline bg-surface p-4 sm:p-8 shadow-2xl"
           >
             {/* Header actions */}
             <div className="flex flex-col gap-4 border-b border-hairline pb-5 sm:flex-row sm:items-start sm:justify-between no-print">
@@ -108,7 +108,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
               <div className="mt-6 space-y-6 text-sm">
                 {about && (
                   <section>
-                    <h3 className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
+                    <h3 className="font-display text-xs font-semibold tracking-wide text-accent">
                       Summary
                     </h3>
                     <p className="mt-2 leading-relaxed text-ink-muted">
@@ -119,7 +119,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
 
                 {experience.length > 0 && (
                   <section>
-                    <h3 className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
+                    <h3 className="font-display text-xs font-semibold tracking-wide text-accent">
                       Experience
                     </h3>
                     <div className="mt-3 space-y-4">
@@ -145,7 +145,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
 
                 {projects.length > 0 && (
                   <section>
-                    <h3 className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
+                    <h3 className="font-display text-xs font-semibold tracking-wide text-accent">
                       Selected Projects
                     </h3>
                     <div className="mt-3 space-y-3">
@@ -155,7 +155,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
                           <p className="mt-1 text-xs leading-relaxed text-ink-muted">
                             {project.description}
                           </p>
-                          <p className="mt-1.5 font-mono text-xs text-ink-subtle">
+                          <p className="mt-1.5 text-xs font-medium text-ink-subtle">
                             {project.technologies.join(' · ')}
                           </p>
                         </div>
@@ -166,7 +166,7 @@ export function ResumeModal({open, onClose}: ResumeModalProps) {
 
                 {skillGroups.length > 0 && (
                   <section>
-                    <h3 className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
+                    <h3 className="font-display text-xs font-semibold tracking-wide text-accent">
                       Technical Stack
                     </h3>
                     <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">

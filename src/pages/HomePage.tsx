@@ -29,7 +29,7 @@ export function HomePage({onOpenResume}: HomePageProps) {
       <Hero />
 
       {/* Selected Featured Systems Preview */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-16 md:py-24">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 md:py-24">
         <SectionHeading
           index="01"
           title="Selected Engineering Systems"
@@ -48,13 +48,13 @@ export function HomePage({onOpenResume}: HomePageProps) {
           }
         />
 
-        <div className="mt-12">
+        <div className="mt-8 sm:mt-12">
           <AnimatedProjectStack />
         </div>
       </section>
 
       {/* Experience & Engineering Delivery */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-12 md:py-20">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-12 md:py-20">
         <SectionHeading
           index="02"
           title="Experience & Delivery"
@@ -73,7 +73,7 @@ export function HomePage({onOpenResume}: HomePageProps) {
           }
         />
 
-        <div className="mt-8">
+        <div className="mt-6 sm:mt-8">
           {experienceLoading && experience.length === 0 ? (
             <div className="space-y-4">
               {[1, 2].map((n) => (
@@ -103,28 +103,28 @@ export function HomePage({onOpenResume}: HomePageProps) {
                   whileInView={{opacity: 1, y: 0}}
                   viewport={{once: true, amount: 0.2}}
                   transition={{duration: 0.4, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1]}}
-                  className="group grid grid-cols-1 gap-4 py-8 transition-colors md:grid-cols-12 md:items-baseline md:gap-8"
+                  className="group grid grid-cols-1 gap-3 sm:gap-4 py-6 sm:py-8 transition-colors lg:grid-cols-12 lg:items-baseline lg:gap-8"
                 >
-                  <div className="md:col-span-3">
+                  <div className="lg:col-span-3 min-w-0">
                     <p className="font-mono text-xs tabular-nums text-accent">
                       {item.period}
                     </p>
                     <p className="mt-1 text-xs text-ink-subtle">{item.location}</p>
                   </div>
-                  <div className="md:col-span-4">
-                    <h3 className="font-display text-lg sm:text-xl font-semibold text-ink transition-colors group-hover:text-accent">
+                  <div className="lg:col-span-4 min-w-0">
+                    <h3 className="font-display text-lg sm:text-xl font-semibold text-ink transition-colors group-hover:text-accent break-words">
                       {item.role}
                     </h3>
                     <p className="mt-1 text-sm font-medium text-ink-muted">
                       {item.organization}
                     </p>
                   </div>
-                  <div className="md:col-span-5 space-y-2.5">
+                  <div className="lg:col-span-5 space-y-2.5 min-w-0">
                     <p className="text-sm leading-relaxed text-ink-muted">
                       {item.summary}
                     </p>
                     {item.focus.length > 0 && (
-                      <p className="font-mono text-xs leading-relaxed text-ink-subtle">
+                      <p className="font-sans text-xs sm:text-[13px] font-medium leading-relaxed text-ink-subtle break-words">
                         {item.focus.join(' · ')}
                       </p>
                     )}
@@ -137,7 +137,7 @@ export function HomePage({onOpenResume}: HomePageProps) {
       </section>
 
       {/* Core Technical Skills & Stack Overview */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-12 md:py-20">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-12 md:py-20">
         <SectionHeading
           index="03"
           title="Technical Skills & Stack"
@@ -156,9 +156,9 @@ export function HomePage({onOpenResume}: HomePageProps) {
           }
         />
 
-        <div className="mt-8">
+        <div className="mt-6 sm:mt-8">
           {skillsLoading && skillGroups.length === 0 ? (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3].map((n) => (
                 <div
                   key={n}
@@ -178,7 +178,7 @@ export function HomePage({onOpenResume}: HomePageProps) {
               description="Published technical skill groups will appear here once added."
             />
           ) : (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {skillGroups.map((group, idx) => (
                 <motion.div
                   key={group.id}
@@ -186,14 +186,14 @@ export function HomePage({onOpenResume}: HomePageProps) {
                   whileInView={{opacity: 1, y: 0}}
                   viewport={{once: true, amount: 0.18}}
                   transition={{duration: 0.4, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1]}}
-                  className="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6"
+                  className="flex min-w-0 flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 sm:p-6"
                 >
                   <div>
                     <div className="flex items-baseline justify-between gap-2 border-b border-hairline pb-3">
                       <h3 className="font-display text-base font-semibold text-ink">
                         {group.title}
                       </h3>
-                      <span className="font-mono text-xs tabular-nums text-accent">
+                      <span className="font-mono text-xs tabular-nums text-accent shrink-0">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
@@ -202,7 +202,7 @@ export function HomePage({onOpenResume}: HomePageProps) {
                     </p>
                   </div>
 
-                  <p className="mt-5 border-t border-hairline pt-4 font-mono text-xs leading-relaxed text-ink">
+                  <p className="mt-5 border-t border-hairline pt-4 font-sans text-xs sm:text-[13px] font-medium leading-relaxed text-ink break-words">
                     {group.items.join(' · ')}
                   </p>
                 </motion.div>

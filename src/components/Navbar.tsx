@@ -56,20 +56,11 @@ export function Navbar({onOpenResume}: NavbarProps) {
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-4 pt-3 pb-2 md:pt-4 pointer-events-none no-print">
-      <motion.div
-        layout={false}
-        animate={
-          shouldReduceMotion
-            ? undefined
-            : {
-                maxWidth: scrolled ? '56rem' : '72rem',
-              }
-        }
-        transition={{duration: 0.35, ease: [0.16, 1, 0.3, 1]}}
-        className={`pointer-events-auto mx-auto flex items-center justify-between gap-2 sm:gap-4 md:gap-8 rounded-full border backdrop-blur-xl transition-all duration-300 ${
+      <div
+        className={`pointer-events-auto mx-auto flex w-full max-w-6xl items-center justify-between gap-2 sm:gap-4 lg:gap-8 rounded-full border transition-colors duration-200 ${
           scrolled
-            ? 'border-ink/15 bg-surface/90 px-3 sm:px-5 py-1.5 shadow-[0_14px_38px_-12px_rgba(0,0,0,0.55)]'
-            : 'border-hairline bg-surface/75 px-3 sm:px-5 py-2 shadow-[0_10px_32px_-12px_rgba(0,0,0,0.35)]'
+            ? 'border-ink/15 bg-surface/95 md:bg-surface/90 md:backdrop-blur-md px-3 sm:px-5 py-1.5 shadow-[0_14px_38px_-12px_rgba(0,0,0,0.45)]'
+            : 'border-hairline bg-surface/90 md:bg-surface/80 md:backdrop-blur-md px-3 sm:px-5 py-2 shadow-[0_10px_32px_-12px_rgba(0,0,0,0.3)]'
         }`}
       >
         {/* Zone 1: Back Arrow (on subpages) + Brand Wordmark */}
@@ -85,10 +76,10 @@ export function Navbar({onOpenResume}: NavbarProps) {
                 exit={shouldReduceMotion ? {opacity: 0} : {opacity: 0, x: -6}}
                 transition={{duration: 0.18}}
                 aria-label="Go back"
-                className="inline-flex items-center gap-1 rounded-full border border-hairline bg-surface-elevated/80 px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:border-ink/25 hover:text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-hairline bg-surface-elevated/80 px-2.5 py-1 text-xs font-medium text-ink-muted transition-colors hover:border-ink/25 hover:text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Back</span>
+                <span className="hidden xs:inline sm:inline">Back</span>
               </motion.button>
             )}
           </AnimatePresence>
@@ -96,14 +87,14 @@ export function Navbar({onOpenResume}: NavbarProps) {
           <Link
             to="/"
             onClick={() => handleNavClick('/')}
-            className="font-display text-sm sm:text-base font-bold tracking-tight text-ink truncate max-w-[125px] sm:max-w-none shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md px-1"
+            className="font-display text-sm sm:text-base font-bold tracking-tight text-ink truncate max-w-[130px] sm:max-w-[200px] md:max-w-none shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md px-1"
           >
             {about?.shortBrand || 'KR'}
           </Link>
         </div>
 
         {/* Zone 2: Clean Typographic Route Links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-8">
           {NAV_ITEMS.map((item) => {
             const active =
               item.to === '/'
@@ -144,7 +135,7 @@ export function Navbar({onOpenResume}: NavbarProps) {
           <ThemeToggle variant="compact" />
           <DotMenu onOpenResume={onOpenResume} />
         </div>
-      </motion.div>
+      </div>
     </header>
   );
 }

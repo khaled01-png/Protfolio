@@ -13,7 +13,7 @@ export function Footer({onOpenResume}: FooterProps) {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 py-12 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-display text-base font-semibold tracking-tight text-ink">
-            {about?.brandName || settings?.siteTitle || 'KHALED MD RABBI'}
+            {about?.brandName || settings?.siteTitle || 'Khaled Md Rabbi'}
           </p>
           {about?.headlineRole && (
             <p className="mt-1.5 text-xs text-ink-muted">{about.headlineRole}</p>

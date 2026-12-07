@@ -28,7 +28,7 @@ export function AboutPage({onOpenResume}: AboutPageProps) {
 
   return (
     <PageTransition>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-8 md:pt-14 space-y-16 md:space-y-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-8 md:pt-14 space-y-12 sm:space-y-16 md:space-y-24">
         <div>
           <button
             type="button"

@@ -36,13 +36,13 @@ export function ProjectBlueprintCard({
           {project.status && (
             <>
               <span className="hidden sm:inline text-ink-subtle">·</span>
-              <span className="hidden sm:inline uppercase tracking-wider text-ink-subtle">
+              <span className="hidden sm:inline font-sans capitalize text-ink-subtle">
                 {project.status}
               </span>
             </>
           )}
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
+        <span className="inline-flex shrink-0 items-center gap-1.5 font-sans text-[11px] font-medium text-ink-subtle">
           <Layers className="h-3 w-3 text-accent" aria-hidden="true" />
           <span className="hidden sm:inline">System Blueprint</span>
         </span>
@@ -61,8 +61,8 @@ export function ProjectBlueprintCard({
                 key={layer.label}
                 className="rounded-xl border border-hairline bg-surface/80 p-3 backdrop-blur-xs"
               >
-                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-accent">
-                  <span className="tabular-nums">0{idx + 1}</span>
+                <div className="flex items-center gap-1.5 font-sans text-xs text-accent">
+                  <span className="font-mono text-[11px] tabular-nums">0{idx + 1}</span>
                   <span className="truncate font-semibold text-ink">
                     {layer.label}
                   </span>

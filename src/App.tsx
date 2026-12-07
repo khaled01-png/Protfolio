@@ -1,4 +1,4 @@
-import {AnimatePresence, MotionConfig} from 'motion/react';
+import {MotionConfig} from 'motion/react';
 import {lazy, Suspense, useEffect, useState} from 'react';
 import {BrowserRouter, Navigate, Route, Routes, useLocation} from 'react-router-dom';
 import {Footer} from './components/Footer';
@@ -81,26 +81,24 @@ function AppShell() {
       <Navbar onOpenResume={() => setResumeOpen(true)} />
 
       <main id="main-content" tabIndex={-1} className="flex-1 pt-[68px] md:pt-[76px] focus:outline-none">
-        <AnimatePresence mode="wait">
-          <Suspense fallback={<PageSuspenseFallback />}>
-            <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<HomePage onOpenResume={() => setResumeOpen(true)} />} />
-              <Route
-                path="/about"
-                element={<AboutPage onOpenResume={() => setResumeOpen(true)} />}
-              />
-              <Route
-                path="/projects"
-                element={<ProjectsPage onOpenResume={() => setResumeOpen(true)} />}
-              />
-              <Route
-                path="/projects/:slug"
-                element={<ProjectDetailPage onOpenResume={() => setResumeOpen(true)} />}
-              />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </AnimatePresence>
+        <Suspense fallback={<PageSuspenseFallback />}>
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<HomePage onOpenResume={() => setResumeOpen(true)} />} />
+            <Route
+              path="/about"
+              element={<AboutPage onOpenResume={() => setResumeOpen(true)} />}
+            />
+            <Route
+              path="/projects"
+              element={<ProjectsPage onOpenResume={() => setResumeOpen(true)} />}
+            />
+            <Route
+              path="/projects/:slug"
+              element={<ProjectDetailPage onOpenResume={() => setResumeOpen(true)} />}
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </main>
 
       <Footer onOpenResume={() => setResumeOpen(true)} />

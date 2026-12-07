@@ -56,34 +56,34 @@ export function ProjectShowcase({project, highlighted = false}: ProjectShowcaseP
         whileInView={{opacity: 1, y: 0}}
         viewport={{once: true, amount: 0.15}}
         transition={{duration: 0.45, ease: [0.16, 1, 0.3, 1]}}
-        className={`rounded-2xl border bg-surface p-6 sm:p-10 transition-colors ${
+        className={`rounded-2xl border bg-surface p-4 sm:p-7 lg:p-10 transition-colors ${
           highlighted ? 'border-accent/60' : 'border-hairline'
         }`}
       >
         {/* Top Metadata Strip */}
-        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-hairline pb-5">
-          <div className="flex flex-wrap items-baseline gap-3">
-            <span className="font-mono text-sm tabular-nums text-ink-subtle">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 sm:gap-3 border-b border-hairline pb-4 sm:pb-5">
+          <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3 min-w-0">
+            <span className="font-mono text-sm tabular-nums text-ink-subtle shrink-0">
               {project.number}
             </span>
-            <span className="text-xs font-medium text-ink-muted">
+            <span className="text-xs font-medium text-ink-muted break-words">
               {metaParts.length > 0 ? metaParts.join(' · ') : project.subtitle}
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             {project.status && (
-              <span className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
+              <span className="font-sans text-xs font-medium capitalize text-ink-subtle">
                 {project.status}
               </span>
             )}
-            <span className="font-mono text-xs text-accent">{project.category}</span>
+            <span className="font-sans text-xs font-medium text-accent">{project.category}</span>
           </div>
         </div>
 
         {/* Title & Description */}
-        <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-ink text-balance">
+        <div className="mt-5 sm:mt-6 grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5 min-w-0">
+            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-ink text-balance break-words">
               <Link
                 to={`/projects/${project.slug}`}
                 className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
@@ -173,7 +173,7 @@ export function ProjectShowcase({project, highlighted = false}: ProjectShowcaseP
           </div>
 
           {/* Large Editorial Visual + Architecture Breakdown */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 min-w-0 space-y-5 sm:space-y-6">
             <div className="group relative overflow-hidden rounded-xl border border-hairline bg-surface-elevated">
               {!imgFailed && activeImageUrl ? (
                 <div className="relative aspect-[16/9] w-full overflow-hidden">
@@ -194,14 +194,14 @@ export function ProjectShowcase({project, highlighted = false}: ProjectShowcaseP
                     type="button"
                     onClick={() => setLightboxOpen(true)}
                     aria-label={`Expand ${project.title} visual`}
-                    className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-black/65 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="absolute bottom-3 right-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/20 bg-black/65 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Inspect Visual</span>
                   </button>
                 </div>
               ) : (
-                <div className="min-h-[240px] sm:aspect-[16/9] w-full">
+                <div className="min-h-[210px] sm:aspect-[16/9] w-full">
                   <ProjectBlueprintCard project={project} />
                 </div>
               )}
@@ -240,11 +240,11 @@ export function ProjectShowcase({project, highlighted = false}: ProjectShowcaseP
 
             {/* Architecture Layers */}
             {project.architectureLayers.length > 0 && (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {project.architectureLayers.map((layer) => (
                   <div
                     key={layer.label}
-                    className="rounded-xl border border-hairline bg-surface-elevated/50 p-4"
+                    className="rounded-xl border border-hairline bg-surface-elevated/50 p-4 min-w-0"
                   >
                     <p className="font-display text-xs font-semibold text-ink">
                       {layer.label}
@@ -280,14 +280,14 @@ export function ProjectShowcase({project, highlighted = false}: ProjectShowcaseP
               exit={{opacity: 0, scale: 0.97}}
               transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-2xl"
+              className="relative flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-2xl"
             >
-              <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 sm:px-5 py-3.5">
+              <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 sm:px-5 py-3.5 shrink-0">
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     type="button"
                     onClick={() => setLightboxOpen(false)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface-elevated px-3 py-1 text-xs font-medium text-ink-muted hover:text-ink shrink-0 transition-colors"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-hairline bg-surface-elevated px-3 py-1 text-xs font-medium text-ink-muted hover:text-ink shrink-0 transition-colors"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Back</span>
@@ -306,12 +306,12 @@ export function ProjectShowcase({project, highlighted = false}: ProjectShowcaseP
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-              <div className="aspect-[16/9] w-full bg-black">
+              <div className="flex min-h-0 flex-1 items-center justify-center bg-black p-2 sm:p-4">
                 <img
                   src={activeImageUrl || project.image}
                   alt={activeImageAlt || project.imageAlt}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className="max-h-[75dvh] w-full object-contain"
                 />
               </div>
             </motion.div>

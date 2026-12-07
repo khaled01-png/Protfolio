@@ -24,7 +24,7 @@ export function DisciplineMarquee() {
           >
             {MARQUEE_ITEMS.map((item) => (
               <div key={`${copyIndex}-${item}`} className="flex items-center">
-                <span className="px-5 font-mono text-xs tracking-wider text-ink-muted whitespace-nowrap">
+                <span className="px-5 font-sans text-xs font-medium tracking-wide text-ink-muted whitespace-nowrap">
                   {item}
                 </span>
                 <span aria-hidden="true" className="text-accent font-mono text-xs">

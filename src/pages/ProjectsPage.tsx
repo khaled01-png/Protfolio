@@ -62,9 +62,9 @@ export function ProjectsPage({onOpenResume}: ProjectsPageProps) {
         </button>
 
         <div className="flex flex-col gap-6 border-b border-hairline pb-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl min-w-0">
             <p className="font-mono text-xs tracking-wide text-accent">Case Studies</p>
-            <h1 className="mt-2.5 font-display text-[clamp(2.15rem,4.2vw,3.65rem)] font-bold leading-[1.05] tracking-[-0.02em] text-ink text-balance">
+            <h1 className="mt-2.5 font-display text-[clamp(1.95rem,4.2vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.02em] text-ink text-balance break-words">
               Selected Projects &amp; Systems
             </h1>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-ink-muted">
@@ -78,7 +78,7 @@ export function ProjectsPage({onOpenResume}: ProjectsPageProps) {
             <div
               role="group"
               aria-label="Filter projects by domain"
-              className="flex flex-wrap items-center gap-1 rounded-lg border border-hairline bg-surface-elevated p-1 self-start lg:self-auto"
+              className="flex w-full lg:w-auto flex-wrap items-center gap-1 rounded-lg border border-hairline bg-surface-elevated p-1 self-start lg:self-auto"
             >
               {categories.map((option) => {
                 const active = filter === option;
@@ -88,7 +88,7 @@ export function ProjectsPage({onOpenResume}: ProjectsPageProps) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setFilter(option)}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                       active
                         ? 'bg-surface text-ink shadow-xs border border-hairline'
                         : 'text-ink-muted hover:text-ink'
@@ -102,7 +102,7 @@ export function ProjectsPage({onOpenResume}: ProjectsPageProps) {
           )}
         </div>
 
-        <div className="mt-10 space-y-10 md:space-y-14">
+        <div className="mt-8 sm:mt-10 space-y-8 sm:space-y-10 md:space-y-14">
           {projectsLoading && projects.length === 0 ? (
             [1, 2].map((n) => (
               <div

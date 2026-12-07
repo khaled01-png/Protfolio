@@ -17,8 +17,14 @@ adminMediaRouter.use(requireAdmin);
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8 MB
 
 export function getMediaUploadDir(): string {
-  const configured = process.env.MEDIA_UPLOAD_DIR?.trim() || 'uploads';
-  return path.resolve(process.cwd(), configured);
+  const configured = process.env.MEDIA_UPLOAD_DIR?.trim();
+  if (configured) {
+    return path.resolve(process.cwd(), configured);
+  }
+  if (process.env.VERCEL) {
+    return path.join('/tmp', 'uploads');
+  }
+  return path.resolve(process.cwd(), 'uploads');
 }
 
 function resolveInsideUploadDir(filename: string): string | null {

@@ -17,38 +17,42 @@ interface ProjectDetailPageProps {
 export function ProjectDetailPage({onOpenResume}: ProjectDetailPageProps) {
   const {slug = ''} = useParams<{slug: string}>();
   const navigate = useNavigate();
-  const {fetchProjectBySlug} = usePortfolioContent();
+  const {projects, fetchProjectBySlug} = usePortfolioContent();
+  const cachedProject = projects.find((p) => p.slug === slug) ?? null;
 
-  const [project, setProject] = useState<DynamicProject | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [project, setProject] = useState<DynamicProject | null>(cachedProject);
+  const [loading, setLoading] = useState(!cachedProject);
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [activeImageUrl, setActiveImageUrl] = useState('');
-  const [activeImageAlt, setActiveImageAlt] = useState('');
+  const [activeImageUrl, setActiveImageUrl] = useState(cachedProject?.image ?? '');
+  const [activeImageAlt, setActiveImageAlt] = useState(cachedProject?.imageAlt ?? '');
   const [imgFailed, setImgFailed] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const loadProject = useCallback(
     async (signal?: AbortSignal) => {
-      setLoading(true);
+      if (!cachedProject) {
+        setLoading(true);
+      }
       setError(null);
       setNotFound(false);
 
       const res = await fetchProjectBySlug(slug, signal);
       if (signal?.aborted) return;
 
-      setProject(res.project);
-      setNotFound(res.notFound);
-      setError(res.error);
-
       if (res.project) {
+        setProject(res.project);
         setActiveImageUrl(res.project.image);
         setActiveImageAlt(res.project.imageAlt);
         setImgFailed(false);
+      } else if (!cachedProject) {
+        setProject(null);
+        setNotFound(res.notFound);
+        setError(res.error);
       }
       setLoading(false);
     },
-    [slug, fetchProjectBySlug],
+    [slug, fetchProjectBySlug, cachedProject],
   );
 
   useEffect(() => {
@@ -151,22 +155,22 @@ export function ProjectDetailPage({onOpenResume}: ProjectDetailPageProps) {
                 <span className="font-mono text-accent">{project.category}</span>
               </div>
 
-              <h1 className="mt-3 font-display text-[clamp(2.15rem,4.2vw,3.65rem)] font-bold leading-[1.05] tracking-[-0.02em] text-ink text-balance">
+              <h1 className="mt-3 font-display text-[clamp(1.95rem,4.2vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.02em] text-ink text-balance break-words">
                 {project.title}
               </h1>
 
-              <p className="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-ink-muted">
+              <p className="mt-4 max-w-3xl text-sm sm:text-lg leading-relaxed text-ink-muted">
                 {project.description}
               </p>
 
               {(liveHref || githubHref || caseStudyHref) && (
-                <div className="mt-6 flex flex-wrap items-center gap-4 text-sm font-medium">
+                <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4 text-sm font-medium">
                   {liveHref && (
                     <a
                       href={liveHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-accent-ink hover:opacity-90"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-accent-ink hover:opacity-90"
                     >
                       <span>Live Demo</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -177,7 +181,7 @@ export function ProjectDetailPage({onOpenResume}: ProjectDetailPageProps) {
                       href={githubHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-4 py-2 text-xs font-medium text-ink hover:border-ink/25"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-hairline bg-surface px-4 py-2 text-xs font-medium text-ink hover:border-ink/25"
                     >
                       <span>Source Repository</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -188,7 +192,7 @@ export function ProjectDetailPage({onOpenResume}: ProjectDetailPageProps) {
                       href={caseStudyHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-4 py-2 text-xs font-medium text-ink hover:border-ink/25"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-hairline bg-surface px-4 py-2 text-xs font-medium text-ink hover:border-ink/25"
                     >
                       <span>External Case Study</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -200,11 +204,11 @@ export function ProjectDetailPage({onOpenResume}: ProjectDetailPageProps) {
               {metaItems.length > 0 && (
                 <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-hairline pt-6 sm:grid-cols-4">
                   {metaItems.map((m) => (
-                    <div key={m.label}>
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
+                    <div key={m.label} className="min-w-0">
+                      <dt className="text-xs font-medium text-ink-subtle">
                         {m.label}
                       </dt>
-                      <dd className="mt-1 text-sm font-medium text-ink capitalize">
+                      <dd className="mt-1 text-sm font-medium text-ink capitalize break-words">
                         {m.value}
                       </dd>
                     </div>
@@ -276,10 +280,10 @@ export function ProjectDetailPage({onOpenResume}: ProjectDetailPageProps) {
             </div>
 
             {/* Detailed Overview & Stack */}
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-7 space-y-6">
+            <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7 min-w-0 space-y-6">
                 {project.longDescription && (
-                  <section className="rounded-2xl border border-hairline bg-surface p-6 sm:p-8">
+                  <section className="rounded-2xl border border-hairline bg-surface p-5 sm:p-8">
                     <h2 className="font-display text-lg font-semibold text-ink">
                       System Overview
                     </h2>
@@ -365,14 +369,14 @@ export function ProjectDetailPage({onOpenResume}: ProjectDetailPageProps) {
               animate={{opacity: 1, scale: 1}}
               exit={{opacity: 0, scale: 0.97}}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-2xl"
+              className="relative flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-2xl"
             >
-              <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 sm:px-5 py-3.5">
+              <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 sm:px-5 py-3.5 shrink-0">
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     type="button"
                     onClick={() => setLightboxOpen(false)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface-elevated px-3 py-1 text-xs font-medium text-ink-muted hover:text-ink shrink-0"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-hairline bg-surface-elevated px-3 py-1 text-xs font-medium text-ink-muted hover:text-ink shrink-0"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Back</span>
@@ -388,12 +392,12 @@ export function ProjectDetailPage({onOpenResume}: ProjectDetailPageProps) {
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-              <div className="aspect-[16/9] w-full bg-black">
+              <div className="flex min-h-0 flex-1 items-center justify-center bg-black p-2 sm:p-4">
                 <img
                   src={activeImageUrl || project.image}
                   alt={activeImageAlt || project.imageAlt}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className="max-h-[75dvh] w-full object-contain"
                 />
               </div>
             </motion.div>
