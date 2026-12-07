@@ -11,26 +11,41 @@ import {
   skills,
 } from '../db/schema.ts';
 import {ensureSeeded} from '../db/seed.ts';
+import {
+  getSeedApiAbout,
+  getSeedApiExperience,
+  getSeedApiProjects,
+  getSeedApiSkillCategories,
+  SEED_SITE_SETTINGS,
+} from '../db/seedData.ts';
 
 export const publicRouter = Router();
 
+function getFilteredSeedProjects(categoryFilter: string | null, featuredOnly: boolean) {
+  return getSeedApiProjects().filter((p) => {
+    if (categoryFilter && p.category !== categoryFilter) return false;
+    if (featuredOnly && !p.featured) return false;
+    return true;
+  });
+}
+
 publicRouter.get('/health', (_req, res) => {
-  res.json({ok: true});
+  res.json({ok: true, databaseConfigured: isDatabaseConfigured()});
 });
 
 publicRouter.get('/projects', async (req, res) => {
+  const categoryFilter =
+    typeof req.query.category === 'string' && req.query.category !== 'All'
+      ? req.query.category.trim()
+      : null;
+  const featuredOnly = req.query.featured === 'true';
+
   if (!isDatabaseConfigured()) {
-    return res.status(503).json({error: 'Database configuration is missing'});
+    return res.json({projects: getFilteredSeedProjects(categoryFilter, featuredOnly)});
   }
 
   try {
     await ensureSeeded();
-
-    const categoryFilter =
-      typeof req.query.category === 'string' && req.query.category !== 'All'
-        ? req.query.category.trim()
-        : null;
-    const featuredOnly = req.query.featured === 'true';
 
     const conditions = [eq(projects.published, true)];
     if (categoryFilter) {
@@ -65,19 +80,23 @@ publicRouter.get('/projects', async (req, res) => {
 
     return res.json({projects: payload});
   } catch (err) {
-    console.error('Public GET /api/projects failed:', err);
-    return res.status(500).json({error: 'Failed to load projects'});
+    console.error('Public GET /api/projects failed, serving seed fallback:', err);
+    return res.json({projects: getFilteredSeedProjects(categoryFilter, featuredOnly)});
   }
 });
 
 publicRouter.get('/projects/:slug', async (req, res) => {
-  if (!isDatabaseConfigured()) {
-    return res.status(503).json({error: 'Database configuration is missing'});
-  }
-
   const slug = String(req.params.slug || '').trim().toLowerCase();
   if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
     return res.status(400).json({error: 'Invalid project slug'});
+  }
+
+  if (!isDatabaseConfigured()) {
+    const project = getSeedApiProjects().find((p) => p.slug === slug);
+    if (!project) {
+      return res.status(404).json({error: 'Project not found'});
+    }
+    return res.json({project});
   }
 
   try {
@@ -101,14 +120,18 @@ publicRouter.get('/projects/:slug', async (req, res) => {
 
     return res.json({project: {...project, gallery}});
   } catch (err) {
-    console.error('Public GET /api/projects/:slug failed:', err);
-    return res.status(500).json({error: 'Failed to load project'});
+    console.error('Public GET /api/projects/:slug failed, serving seed fallback:', err);
+    const project = getSeedApiProjects().find((p) => p.slug === slug);
+    if (!project) {
+      return res.status(404).json({error: 'Project not found'});
+    }
+    return res.json({project});
   }
 });
 
 publicRouter.get('/about', async (_req, res) => {
   if (!isDatabaseConfigured()) {
-    return res.status(503).json({error: 'Database configuration is missing'});
+    return res.json({about: getSeedApiAbout()});
   }
 
   try {
@@ -127,14 +150,14 @@ publicRouter.get('/about', async (_req, res) => {
 
     return res.json({about: row});
   } catch (err) {
-    console.error('Public GET /api/about failed:', err);
-    return res.status(500).json({error: 'Failed to load about profile'});
+    console.error('Public GET /api/about failed, serving seed fallback:', err);
+    return res.json({about: getSeedApiAbout()});
   }
 });
 
 publicRouter.get('/experience', async (_req, res) => {
   if (!isDatabaseConfigured()) {
-    return res.status(503).json({error: 'Database configuration is missing'});
+    return res.json({experience: getSeedApiExperience()});
   }
 
   try {
@@ -148,14 +171,14 @@ publicRouter.get('/experience', async (_req, res) => {
 
     return res.json({experience: rows});
   } catch (err) {
-    console.error('Public GET /api/experience failed:', err);
-    return res.status(500).json({error: 'Failed to load experience'});
+    console.error('Public GET /api/experience failed, serving seed fallback:', err);
+    return res.json({experience: getSeedApiExperience()});
   }
 });
 
 publicRouter.get('/skills', async (_req, res) => {
   if (!isDatabaseConfigured()) {
-    return res.status(503).json({error: 'Database configuration is missing'});
+    return res.json({categories: getSeedApiSkillCategories()});
   }
 
   try {
@@ -188,14 +211,14 @@ publicRouter.get('/skills', async (_req, res) => {
 
     return res.json({categories: payload});
   } catch (err) {
-    console.error('Public GET /api/skills failed:', err);
-    return res.status(500).json({error: 'Failed to load skills'});
+    console.error('Public GET /api/skills failed, serving seed fallback:', err);
+    return res.json({categories: getSeedApiSkillCategories()});
   }
 });
 
 publicRouter.get('/settings', async (_req, res) => {
   if (!isDatabaseConfigured()) {
-    return res.status(503).json({error: 'Database configuration is missing'});
+    return res.json({settings: SEED_SITE_SETTINGS});
   }
 
   try {
@@ -224,7 +247,7 @@ publicRouter.get('/settings', async (_req, res) => {
 
     return res.json({settings: row});
   } catch (err) {
-    console.error('Public GET /api/settings failed:', err);
-    return res.status(500).json({error: 'Failed to load site settings'});
+    console.error('Public GET /api/settings failed, serving seed fallback:', err);
+    return res.json({settings: SEED_SITE_SETTINGS});
   }
 });

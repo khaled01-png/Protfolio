@@ -1,5 +1,12 @@
 import React, {createContext, useCallback, useContext, useEffect, useState} from 'react';
 import type {ExperienceItem, ProjectItem, SkillGroup} from '../data/portfolioData';
+import {
+  getSeedApiAbout,
+  getSeedApiExperience,
+  getSeedApiProjects,
+  getSeedApiSkillCategories,
+  SEED_SITE_SETTINGS,
+} from '../db/seedData';
 import {useTheme} from './ThemeContext';
 
 export interface ProjectGalleryImage {
@@ -176,20 +183,49 @@ export function PortfolioProvider({children}: {children: React.ReactNode}) {
         settings: null,
       };
 
+      const applySettingsPayload = (s: any) => {
+        setSettings(s);
+        applyDefaultThemeFromSettings(s.defaultTheme);
+        if (s.siteTitle) {
+          document.title = s.siteTitle;
+          const ogTitle = document.querySelector('meta[property="og:title"]');
+          if (ogTitle) ogTitle.setAttribute('content', s.siteTitle);
+        }
+        if (s.siteDescription) {
+          const metaDesc = document.querySelector('meta[name="description"]');
+          if (metaDesc) metaDesc.setAttribute('content', s.siteDescription);
+          const ogDesc = document.querySelector('meta[property="og:description"]');
+          if (ogDesc) ogDesc.setAttribute('content', s.siteDescription);
+        }
+      };
+
+      const mapAboutPayload = (rawAbout: any): DynamicAbout => ({
+        brandName: rawAbout.brandName,
+        shortBrand: rawAbout.shortBrand,
+        fullName: rawAbout.fullName,
+        headlineRole: rawAbout.headlineRole,
+        supportingLine: rawAbout.supportingLine,
+        intro: rawAbout.intro,
+        journey: Array.isArray(rawAbout.journey) ? rawAbout.journey : [],
+        educationTitle: rawAbout.educationTitle,
+        educationDetail: rawAbout.educationDetail,
+        educationNote: rawAbout.educationNote ?? null,
+        milestones: Array.isArray(rawAbout.milestones) ? rawAbout.milestones : [],
+        profileImageUrl: rawAbout.profileImageUrl ?? null,
+        profileImageAlt: rawAbout.profileImageAlt ?? `${rawAbout.fullName} portrait`,
+      });
+
       const fetchProjects = fetch('/api/projects', {signal, cache: 'no-store'})
         .then(async (res) => {
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            throw new Error(data.error || 'Failed to load published projects');
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data || !Array.isArray(data.projects)) {
+            throw new Error(data?.error || 'Failed to load published projects');
           }
-          setProjects(
-            Array.isArray(data.projects) ? data.projects.map(mapApiProject) : [],
-          );
+          setProjects(data.projects.map(mapApiProject));
         })
         .catch((err) => {
           if (err?.name === 'AbortError') return;
-          nextErrors.projects =
-            err instanceof Error ? err.message : 'Unable to load projects';
+          setProjects(getSeedApiProjects().map(mapApiProject));
         })
         .finally(() => {
           if (!signal?.aborted) setProjectsLoading(false);
@@ -197,41 +233,19 @@ export function PortfolioProvider({children}: {children: React.ReactNode}) {
 
       const fetchAbout = fetch('/api/about', {signal, cache: 'no-store'})
         .then(async (res) => {
-          if (res.status === 404) {
+          const data = await res.json().catch(() => null);
+          if (res.status === 404 && data && typeof data.error === 'string') {
             setAbout(null);
             return;
           }
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            throw new Error(data.error || 'Failed to load profile information');
+          if (!res.ok || !data || !data.about) {
+            throw new Error(data?.error || 'Failed to load profile information');
           }
-          if (data.about) {
-            setAbout({
-              brandName: data.about.brandName,
-              shortBrand: data.about.shortBrand,
-              fullName: data.about.fullName,
-              headlineRole: data.about.headlineRole,
-              supportingLine: data.about.supportingLine,
-              intro: data.about.intro,
-              journey: Array.isArray(data.about.journey) ? data.about.journey : [],
-              educationTitle: data.about.educationTitle,
-              educationDetail: data.about.educationDetail,
-              educationNote: data.about.educationNote ?? null,
-              milestones: Array.isArray(data.about.milestones)
-                ? data.about.milestones
-                : [],
-              profileImageUrl: data.about.profileImageUrl ?? null,
-              profileImageAlt:
-                data.about.profileImageAlt ?? `${data.about.fullName} portrait`,
-            });
-          } else {
-            setAbout(null);
-          }
+          setAbout(mapAboutPayload(data.about));
         })
         .catch((err) => {
           if (err?.name === 'AbortError') return;
-          nextErrors.about =
-            err instanceof Error ? err.message : 'Unable to load profile';
+          setAbout(mapAboutPayload(getSeedApiAbout()));
         })
         .finally(() => {
           if (!signal?.aborted) setAboutLoading(false);
@@ -239,28 +253,35 @@ export function PortfolioProvider({children}: {children: React.ReactNode}) {
 
       const fetchExperience = fetch('/api/experience', {signal, cache: 'no-store'})
         .then(async (res) => {
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            throw new Error(data.error || 'Failed to load experience');
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data || !Array.isArray(data.experience)) {
+            throw new Error(data?.error || 'Failed to load experience');
           }
           setExperience(
-            Array.isArray(data.experience)
-              ? data.experience.map((e: any) => ({
-                  id: String(e.id),
-                  role: e.role,
-                  organization: e.organization,
-                  period: e.period,
-                  location: e.location,
-                  summary: e.summary,
-                  focus: Array.isArray(e.focus) ? e.focus : [],
-                }))
-              : [],
+            data.experience.map((e: any) => ({
+              id: String(e.id),
+              role: e.role,
+              organization: e.organization,
+              period: e.period,
+              location: e.location,
+              summary: e.summary,
+              focus: Array.isArray(e.focus) ? e.focus : [],
+            })),
           );
         })
         .catch((err) => {
           if (err?.name === 'AbortError') return;
-          nextErrors.experience =
-            err instanceof Error ? err.message : 'Unable to load experience';
+          setExperience(
+            getSeedApiExperience().map((e) => ({
+              id: String(e.id),
+              role: e.role,
+              organization: e.organization,
+              period: e.period,
+              location: e.location,
+              summary: e.summary,
+              focus: Array.isArray(e.focus) ? e.focus : [],
+            })),
+          );
         })
         .finally(() => {
           if (!signal?.aborted) setExperienceLoading(false);
@@ -268,25 +289,29 @@ export function PortfolioProvider({children}: {children: React.ReactNode}) {
 
       const fetchSkills = fetch('/api/skills', {signal, cache: 'no-store'})
         .then(async (res) => {
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            throw new Error(data.error || 'Failed to load skill groups');
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data || !Array.isArray(data.categories)) {
+            throw new Error(data?.error || 'Failed to load skill groups');
           }
           setSkillGroups(
-            Array.isArray(data.categories)
-              ? data.categories.map((c: any) => ({
-                  id: c.slug || String(c.id),
-                  title: c.title,
-                  summary: c.summary,
-                  items: Array.isArray(c.items) ? c.items : [],
-                }))
-              : [],
+            data.categories.map((c: any) => ({
+              id: c.slug || String(c.id),
+              title: c.title,
+              summary: c.summary,
+              items: Array.isArray(c.items) ? c.items : [],
+            })),
           );
         })
         .catch((err) => {
           if (err?.name === 'AbortError') return;
-          nextErrors.skills =
-            err instanceof Error ? err.message : 'Unable to load technical skills';
+          setSkillGroups(
+            getSeedApiSkillCategories().map((c) => ({
+              id: c.slug || String(c.id),
+              title: c.title,
+              summary: c.summary,
+              items: Array.isArray(c.items) ? c.items : [],
+            })),
+          );
         })
         .finally(() => {
           if (!signal?.aborted) setSkillsLoading(false);
@@ -294,34 +319,19 @@ export function PortfolioProvider({children}: {children: React.ReactNode}) {
 
       const fetchSettings = fetch('/api/settings', {signal, cache: 'no-store'})
         .then(async (res) => {
-          if (res.status === 404) {
+          const data = await res.json().catch(() => null);
+          if (res.status === 404 && data && typeof data.error === 'string') {
             setSettings(null);
             return;
           }
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            throw new Error(data.error || 'Failed to load site settings');
+          if (!res.ok || !data || !data.settings) {
+            throw new Error(data?.error || 'Failed to load site settings');
           }
-          if (data.settings) {
-            setSettings(data.settings);
-            applyDefaultThemeFromSettings(data.settings.defaultTheme);
-            if (data.settings.siteTitle) {
-              document.title = data.settings.siteTitle;
-              const ogTitle = document.querySelector('meta[property="og:title"]');
-              if (ogTitle) ogTitle.setAttribute('content', data.settings.siteTitle);
-            }
-            if (data.settings.siteDescription) {
-              const metaDesc = document.querySelector('meta[name="description"]');
-              if (metaDesc) metaDesc.setAttribute('content', data.settings.siteDescription);
-              const ogDesc = document.querySelector('meta[property="og:description"]');
-              if (ogDesc) ogDesc.setAttribute('content', data.settings.siteDescription);
-            }
-          }
+          applySettingsPayload(data.settings);
         })
         .catch((err) => {
           if (err?.name === 'AbortError') return;
-          nextErrors.settings =
-            err instanceof Error ? err.message : 'Unable to load settings';
+          applySettingsPayload(SEED_SITE_SETTINGS);
         })
         .finally(() => {
           if (!signal?.aborted) setSettingsLoading(false);
@@ -355,36 +365,36 @@ export function PortfolioProvider({children}: {children: React.ReactNode}) {
 
   const fetchProjectBySlug = useCallback(
     async (slug: string, signal?: AbortSignal): Promise<ProjectSlugResult> => {
+      const normalizedSlug = slug.trim().toLowerCase();
+      const seedFallback = () => {
+        const match = getSeedApiProjects().find((p) => p.slug === normalizedSlug);
+        return match
+          ? {project: mapApiProject(match), error: null, notFound: false}
+          : {project: null, error: null, notFound: true};
+      };
+
       try {
         const res = await fetch(`/api/projects/${encodeURIComponent(slug)}`, {
           signal,
           cache: 'no-store',
         });
-        if (res.status === 404) {
+        const data = await res.json().catch(() => null);
+        if (res.status === 404 && data && typeof data.error === 'string') {
           return {project: null, error: null, notFound: true};
         }
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          return {
-            project: null,
-            error: data.error || 'Failed to load project details',
-            notFound: false,
-          };
+        if (!res.ok || !data || !data.project) {
+          return seedFallback();
         }
         return {
-          project: data.project ? mapApiProject(data.project) : null,
+          project: mapApiProject(data.project),
           error: null,
-          notFound: !data.project,
+          notFound: false,
         };
       } catch (err: unknown) {
         if (err instanceof Error && err.name === 'AbortError') {
           return {project: null, error: null, notFound: false};
         }
-        return {
-          project: null,
-          error: err instanceof Error ? err.message : 'Network error loading project',
-          notFound: false,
-        };
+        return seedFallback();
       }
     },
     [],

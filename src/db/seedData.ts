@@ -139,7 +139,7 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
     featured: true,
     githubUrl: 'https://github.com/khaled01-png/Ai-hackathon-secnd',
     liveUrl: null,
-    image: '/src/assets/images/robofusion_sensor_bench_1796463827846.jpg',
+    image: '/assets/images/robofusion_sensor_bench_1796463827846.jpg',
     imageAlt: 'University electronics lab workbench with microcontroller sensor circuit and laptop',
     architectureLayers: [
       {
@@ -528,7 +528,7 @@ export const SEED_PROJECTS: SeedProjectItem[] = [
     featured: false,
     githubUrl: 'https://github.com/khaled01-png/CRM-Assessment-',
     liveUrl: null,
-    image: '/src/assets/images/crm_engineer_desk_1796463830201.jpg',
+    image: '/assets/images/crm_engineer_desk_1796463830201.jpg',
     imageAlt: 'Minimalist software engineer desk with laptop, mechanical keyboard, coffee mug, and notebook in natural daylight',
     architectureLayers: [
       {
@@ -687,3 +687,110 @@ export const SEED_MILESTONES = [
   'Engineered RoboFusion SCS-RG and VoltMind — real-time Next.js/TypeScript IoT monitoring dashboards using SSE, WebSockets, MongoDB, and Discord alerts.',
   'Built Factory Junction & Fuel Route API — Python Flask and Django backend systems handling priority signal arbitration and cost-optimal routing.',
 ];
+
+export const SEED_SITE_SETTINGS = {
+  siteTitle: 'Khaled Md Rabbi — Software Engineer & AI Automation',
+  siteDescription:
+    'Portfolio of Khaled Md Rabbi — Software Engineer, Full-Stack Developer, and AI Automation Engineer building software, automation, and AI-powered systems.',
+  email: SEED_PROFILE.email,
+  githubUrl: SEED_PROFILE.githubUrl,
+  linkedinUrl: SEED_PROFILE.linkedinUrl,
+  resumeUrl: null as string | null,
+  defaultTheme: 'dark',
+  ctaTitle: 'Available for software engineering, full-stack systems & AI automation.',
+  ctaDescription:
+    'Open to engineering collaborations, remote product teams, and practical workflow automation builds.',
+};
+
+export function getSeedApiProjects() {
+  return SEED_PROJECTS.map((p, index) => ({
+    id: index + 1,
+    title: p.title,
+    slug: p.id,
+    shortTitle: p.shortTitle,
+    description: p.description,
+    longDescription: p.longDescription,
+    projectNumber: p.number,
+    category: p.category,
+    technologies: p.technologies,
+    architectureLayers: p.architectureLayers,
+    scopeNotes: p.scopeNotes,
+    role: p.role,
+    year: p.year,
+    clientCompany: p.clientCompany,
+    status: p.status,
+    featured: p.featured,
+    published: true,
+    githubUrl: p.githubUrl,
+    liveUrl: p.liveUrl,
+    caseStudyUrl: null as string | null,
+    mainImage: p.image,
+    mainImageAlt: p.imageAlt,
+    order: index,
+    gallery: p.image
+      ? [
+          {
+            id: index + 1,
+            projectId: index + 1,
+            url: p.image,
+            alt: p.imageAlt,
+            caption: null as string | null,
+            order: 0,
+          },
+        ]
+      : [],
+  }));
+}
+
+export function getSeedApiAbout() {
+  return {
+    brandName: SEED_PROFILE.brand,
+    shortBrand: SEED_PROFILE.shortBrand,
+    fullName: SEED_PROFILE.fullName,
+    headlineRole: SEED_PROFILE.role,
+    supportingLine: SEED_PROFILE.supportingLine,
+    intro:
+      'I design and engineer web applications, backend APIs, databases, and workflow automations with a focus on practical clarity and reliability.',
+    journey: SEED_ABOUT_JOURNEY,
+    educationTitle: SEED_EDUCATION_RECORD.title,
+    educationDetail: SEED_EDUCATION_RECORD.detail,
+    educationNote: SEED_EDUCATION_RECORD.note,
+    milestones: SEED_MILESTONES,
+    profileImageUrl: SEED_PROFILE.photoUrl,
+    profileImageAlt: `${SEED_PROFILE.fullName} portrait`,
+  };
+}
+
+export function getSeedApiExperience() {
+  return SEED_EXPERIENCE.map((e, index) => ({
+    id: index + 1,
+    role: e.role,
+    organization: e.organization,
+    period: e.period,
+    location: e.location,
+    summary: e.summary,
+    focus: e.focus,
+    published: true,
+    order: index,
+  }));
+}
+
+export function getSeedApiSkillCategories() {
+  return SEED_SKILL_GROUPS.map((group, index) => ({
+    id: index + 1,
+    slug: group.id,
+    title: group.title,
+    summary: group.summary,
+    published: true,
+    order: index,
+    items: group.items,
+    skills: group.items.map((name, skillIdx) => ({
+      id: index * 100 + skillIdx + 1,
+      categoryId: index + 1,
+      name,
+      published: true,
+      order: skillIdx,
+    })),
+  }));
+}
+
