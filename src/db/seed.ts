@@ -223,6 +223,10 @@ async function runIdempotentSeed(): Promise<void> {
     settingsCount === 0;
 
   if (!isFreshDatabase) {
+    await db
+      .update(siteSettings)
+      .set({linkedinUrl: SEED_SITE_SETTINGS.linkedinUrl, updatedAt: new Date()})
+      .where(eq(siteSettings.linkedinUrl, 'https://www.linkedin.com'));
     return;
   }
 

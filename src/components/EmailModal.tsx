@@ -2,6 +2,7 @@ import {AnimatePresence, motion} from 'motion/react';
 import {Check, Copy, ExternalLink, Mail, X} from 'lucide-react';
 import {useEffect, useState} from 'react';
 import {usePortfolioContent} from '../context/PortfolioContext';
+import {SEED_SITE_SETTINGS} from '../db/seedData';
 import {copyTextToClipboard} from '../lib/clipboard';
 
 const OPEN_EMAIL_MODAL_EVENT = 'open-email-modal';
@@ -35,7 +36,7 @@ export function EmailModal() {
     return () => window.removeEventListener('keydown', handleKey);
   }, [open]);
 
-  const email = settings?.email;
+  const email = settings?.email || SEED_SITE_SETTINGS.email;
   if (!email) return null;
 
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
