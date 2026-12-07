@@ -1,6 +1,7 @@
 import {MotionConfig} from 'motion/react';
 import {lazy, Suspense, useEffect, useState} from 'react';
 import {BrowserRouter, Navigate, Route, Routes, useLocation} from 'react-router-dom';
+import {EmailModal} from './components/EmailModal';
 import {Footer} from './components/Footer';
 import {Navbar} from './components/Navbar';
 import {ResumeModal} from './components/ResumeModal';
@@ -103,6 +104,7 @@ function AppShell() {
 
       <Footer onOpenResume={() => setResumeOpen(true)} />
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      <EmailModal />
     </div>
   );
 }

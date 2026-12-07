@@ -1,6 +1,7 @@
 import {ArrowRight, FileText, Mail} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import {usePortfolioContent} from '../context/PortfolioContext';
+import {openEmailModal} from './EmailModal';
 
 interface CTAProps {
   onOpenResume: () => void;
@@ -44,6 +45,10 @@ export function CTA({onOpenResume, title, description}: CTAProps) {
             {settings?.email && (
               <a
                 href={`mailto:${settings.email}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openEmailModal();
+                }}
                 className="mt-4 inline-flex max-w-full items-center gap-2 font-mono text-xs sm:text-sm text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded break-all"
               >
                 <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -56,6 +61,10 @@ export function CTA({onOpenResume, title, description}: CTAProps) {
             {settings?.email && (
               <a
                 href={`mailto:${settings.email}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openEmailModal();
+                }}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />

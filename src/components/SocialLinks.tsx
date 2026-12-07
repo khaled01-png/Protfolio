@@ -1,7 +1,7 @@
-import {ArrowUpRight, Check, Copy, FileText, Github, Linkedin, Mail} from 'lucide-react';
-import {useState} from 'react';
+import {ArrowUpRight, FileText, Github, Linkedin, Mail} from 'lucide-react';
 import {usePortfolioContent} from '../context/PortfolioContext';
 import {safeHref} from '../lib/safeUrl';
+import {openEmailModal} from './EmailModal';
 
 interface SocialLinksProps {
   onOpenResume?: () => void;
@@ -9,7 +9,6 @@ interface SocialLinksProps {
 }
 
 export function SocialLinks({onOpenResume, layout = 'row'}: SocialLinksProps) {
-  const [copied, setCopied] = useState(false);
   const {settings, settingsLoading} = usePortfolioContent();
 
   const githubHref = safeHref(settings?.githubUrl);
@@ -20,17 +19,6 @@ export function SocialLinks({onOpenResume, layout = 'row'}: SocialLinksProps) {
       <div className="h-12 w-full rounded-xl border border-hairline bg-surface animate-pulse" />
     );
   }
-
-  const copyEmail = async () => {
-    if (!settings?.email) return;
-    try {
-      await navigator.clipboard.writeText(settings.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${settings.email}`;
-    }
-  };
 
   if (layout === 'grid') {
     return (
@@ -68,18 +56,14 @@ export function SocialLinks({onOpenResume, layout = 'row'}: SocialLinksProps) {
         {settings?.email && (
           <button
             type="button"
-            onClick={copyEmail}
+            onClick={openEmailModal}
             className="group flex items-center justify-between rounded-xl border border-hairline bg-surface p-4 text-left transition-colors hover:border-ink/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span className="flex items-center gap-3 text-sm font-medium text-ink min-w-0">
               <Mail className="h-4 w-4 shrink-0 text-ink-muted group-hover:text-ink" aria-hidden="true" />
-              <span className="truncate">{copied ? 'Email Copied' : 'Email'}</span>
+              <span className="truncate">Email</span>
             </span>
-            {copied ? (
-              <Check className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-            ) : (
-              <Copy className="h-4 w-4 shrink-0 text-ink-subtle group-hover:text-ink" aria-hidden="true" />
-            )}
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-subtle group-hover:text-ink" aria-hidden="true" />
           </button>
         )}
 
@@ -127,6 +111,10 @@ export function SocialLinks({onOpenResume, layout = 'row'}: SocialLinksProps) {
       {settings?.email && (
         <a
           href={`mailto:${settings.email}`}
+          onClick={(e) => {
+            e.preventDefault();
+            openEmailModal();
+          }}
           className="inline-flex items-center gap-1.5 text-ink-muted hover:text-ink transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
         >
           <Mail className="h-4 w-4" aria-hidden="true" />

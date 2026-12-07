@@ -61,5 +61,29 @@ export const createPool = (): Pool => {
   return global._postgresPool;
 };
 
-const pool = createPool();
-export const db = drizzle(pool, {schema});
+let db: ReturnType<typeof drizzle<typeof schema>>;
+try {
+  const pool = createPool();
+  db = drizzle(pool, {schema});
+} catch (err) {
+  console.warn('[AI Studio] Database not connected — using mock fallback:', err);
+  const noOp = {
+    findMany: async () => [],
+    findFirst: async () => null,
+    findUnique: async () => null,
+    create: async (d: {data?: unknown}) => d?.data ?? {},
+    update: async (d: {data?: unknown}) => d?.data ?? {},
+    delete: async () => ({}),
+  };
+  db = new Proxy(
+    {},
+    {
+      get: (_target, prop) =>
+        prop === 'query'
+          ? new Proxy({}, {get: () => noOp})
+          : async () => [],
+    },
+  ) as unknown as ReturnType<typeof drizzle<typeof schema>>;
+}
+
+export {db};

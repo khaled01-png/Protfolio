@@ -50,7 +50,8 @@ export const SEED_PROFILE = {
   photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_10.55.18_AM_946f5166.jpeg' as string | null,
   email: 'khmd12001@gmail.com',
   githubUrl: 'https://github.com/khaled01-png',
-  linkedinUrl: 'https://www.linkedin.com',
+  linkedinUrl:
+    'https://www.linkedin.com/in/md-khaled-6630043a4?utm_source=share_via&utm_content=profile&utm_medium=member_android',
 };
 
 export const SEED_PROJECTS: SeedProjectItem[] = [

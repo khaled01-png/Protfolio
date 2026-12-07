@@ -3,7 +3,9 @@ import {ArrowRight, ArrowUpRight, Check, Copy, Mail, User} from 'lucide-react';
 import {useState} from 'react';
 import {Link} from 'react-router-dom';
 import {usePortfolioContent} from '../context/PortfolioContext';
+import {copyTextToClipboard} from '../lib/clipboard';
 import {DisciplineMarquee} from './DisciplineMarquee';
+import {openEmailModal} from './EmailModal';
 import {HeroPhoto} from './HeroPhoto';
 import {PublicEmptyState, PublicErrorState} from './PublicStateBlocks';
 
@@ -14,12 +16,12 @@ export function Hero() {
 
   const handleCopyEmail = async () => {
     if (!settings?.email) return;
-    try {
-      await navigator.clipboard.writeText(settings.email);
+    const ok = await copyTextToClipboard(settings.email);
+    if (ok) {
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 1800);
-    } catch {
-      window.location.href = `mailto:${settings.email}`;
+    } else {
+      openEmailModal();
     }
   };
 
@@ -170,6 +172,10 @@ export function Hero() {
               >
                 <a
                   href={`mailto:${settings.email}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openEmailModal();
+                  }}
                   className="inline-flex min-w-0 max-w-full items-center gap-2 font-mono text-xs sm:text-sm text-ink-muted hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded break-all"
                 >
                   <Mail className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />

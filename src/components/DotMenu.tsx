@@ -3,7 +3,9 @@ import {ArrowLeft, Check, Copy, FileText, Github, Linkedin, Mail} from 'lucide-r
 import {useEffect, useRef, useState} from 'react';
 import {Link, useLocation} from 'react-router-dom';
 import {usePortfolioContent} from '../context/PortfolioContext';
+import {copyTextToClipboard} from '../lib/clipboard';
 import {safeHref} from '../lib/safeUrl';
+import {openEmailModal} from './EmailModal';
 import {ThemeToggle} from './ThemeToggle';
 
 interface DotMenuProps {
@@ -48,12 +50,13 @@ export function DotMenu({onOpenResume}: DotMenuProps) {
 
   const handleCopyEmail = async () => {
     if (!settings?.email) return;
-    try {
-      await navigator.clipboard.writeText(settings.email);
+    const ok = await copyTextToClipboard(settings.email);
+    if (ok) {
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 1800);
-    } catch {
-      window.location.href = `mailto:${settings.email}`;
+    } else {
+      setOpen(false);
+      openEmailModal();
     }
   };
 
@@ -188,6 +191,11 @@ export function DotMenu({onOpenResume}: DotMenuProps) {
                     <a
                       href={`mailto:${settings.email}`}
                       role="menuitem"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setOpen(false);
+                        openEmailModal();
+                      }}
                       className="flex flex-1 items-center gap-2.5 py-0.5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
                     >
                       <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
